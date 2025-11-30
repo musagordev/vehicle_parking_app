@@ -52,19 +52,19 @@
             <div class="col" v-if="parkingSpot.status_code=='A'" style="color:green">(A) Available</div>
             <div class="col" v-if="parkingSpot.status_code=='O'" style="color:red">(O) Occupied</div>
         </div>
-        <div v-if="parkingSpot.status_code=='O'" class="row border-bottom py-2">
+        <div v-if="parkingSpot.status_code=='O' && reservation" class="row border-bottom py-2">
             <div class="col">Customer ID: </div>
             <div class="col"> #{{ reservation.user_id }}</div>
         </div>
-        <div v-if="parkingSpot.status_code=='O'" class="row border-bottom py-2">
+        <div v-if="parkingSpot.status_code=='O' && reservation" class="row border-bottom py-2">
             <div class="col">Vehicle Number: </div>
             <div class="col">{{ reservation.vehicle_no }}</div>
         </div>
-        <div v-if="parkingSpot.status_code=='O'" class="row border-bottom py-2">
+        <div v-if="parkingSpot.status_code=='O' && reservation" class="row border-bottom py-2">
             <div class="col">Booking Time: </div>
             <div class="col"> {{formatDate( reservation.parking_timestamp )}}</div>
         </div>
-        <div v-if="parkingSpot.status_code=='O'" class="row border-bottom py-2">
+        <div v-if="parkingSpot.status_code=='O' && reservation" class="row border-bottom py-2">
             <div class="col">Estimated Cost: </div>
             <div class="col"> ${{totalPrice(reservation)}}</div>
         </div>

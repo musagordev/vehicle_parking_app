@@ -13,6 +13,8 @@
   const openViewSpot = ref(false)
   const viewSpot = ref(null)
   const viewLot = ref(null)
+  const res_list = ref([])
+  const viewReservation = ref(null)
   
 
   const isLoading = ref(true)
@@ -96,6 +98,25 @@
     createLot.value = true
   }
 
+    const fetchReservations = async (lotid) => {
+    try{
+        const response = await fetch(`http://localhost:5000/api/lot_reservations/${lotid}`, {
+            method:'GET',
+            headers:{'Authorization':`Bearer ${authUserStore.token}`}
+        })
+
+        const data= await response.json()
+        
+        if(!response.ok){
+            throw new Error(data.message || "There is an error!")
+        }
+        res_list.value = data
+
+    }catch(e){
+        errorMessage.value=e.message
+    }
+  }
+
   const closeModal = () => {
     createLot.value=false
     editLot.value=false
@@ -107,9 +128,15 @@
     max_spots.value = ''
   }
 
-  const viewSpotDetail = (spotAndLot) => {
+  const viewSpotDetail = async (spotAndLot) => {
     viewSpot.value = spotAndLot.spot
     viewLot.value = spotAndLot.lot
+    await fetchReservations(spotAndLot.lot.parking_lot_id)
+    const activeRes = res_list.value.find(res => 
+        res.spot_id === spotAndLot.spot.parking_spot_id && res.leaving_timestamp === null
+    )
+
+    viewReservation.value = activeRes || null  
     openViewSpot.value = true
   }
 
@@ -279,7 +306,7 @@
                         </div>
                         <div class="row form-group">
                             <label class="col-5">Pin Code</label>
-                            <input type="p_code" id="p_code" class="col-7 form-control" v-model="p_code" required>
+                            <input type="number" id="p_code" class="col-7 form-control" v-model="p_code" required>
                         </div>
                         <div class="row form-group">
                             <label class="col-5">Maximum Number Of Spots</label>
@@ -292,7 +319,7 @@
                 </div>
             </div>
             <div v-if="openViewSpot" class="modal-overlay">
-                <ParkingSpotViewComponent :parkingSpot="viewSpot" :parkingLot="viewLot" @closeViewSpot="openViewSpot=false"></ParkingSpotViewComponent>
+                <ParkingSpotViewComponent :parkingSpot="viewSpot" :parkingLot="viewLot" :reservation="viewReservation" @closeViewSpot="openViewSpot=false"></ParkingSpotViewComponent>
             </div>
         </div>
         

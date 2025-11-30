@@ -372,7 +372,6 @@ def user_reservations():
 
 @app.route('/api/all_reservations', methods=['GET'])
 @jwt_required()
-@cache.cached(timeout=60)
 def admin_all_reservations():
     logged_user = get_jwt_identity()
     user=userdatastore.find_user(id=logged_user)
@@ -422,7 +421,6 @@ def release_reservation(reserve_id):
 
 @app.route('/api/lot_reservations/<lotid>', methods=['GET'])
 @jwt_required()
-@cache.cached(timeout=60)
 def lot_reservations(lotid):
     logged_user = get_jwt_identity()
     user=userdatastore.find_user(id=logged_user)
