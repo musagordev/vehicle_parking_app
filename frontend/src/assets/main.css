@@ -1,0 +1,38 @@
+body{ 
+    background-color: #e9f0ea;;
+    font-family: 'Poppins', Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    .btn-secondary-custom:hover {
+    background-color: #62a38a;
+    border-color: #62a38a;
+    transform: scale(1.05); 
+    }
+}
+#divid{
+    margin-top: 50px; margin-bottom:50px; margin-right:60px; margin-left:60px;
+    border-style:solid; border-color:rgba(78, 66, 77, 0.27);background-color:#62a38a; border-radius: 0.5rem;
+    color: #ffffff;
+}
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#3eeff8;
+    border-width: 2px;
+    color:#000000;
+}
+header{
+    .navbar-light-custom .nav-link {
+    color: rgb(33, 37, 41);
+    transition: color 0.1s;
+    }
+    .navbar-light-custom .nav-link:hover {
+    color: #62a38a;
+    }
+    .navbar-light-custom .navbar-brand {
+    color: rgb(33, 37, 41);
+    transition: color 0.1s;
+    }
+    .navbar-light-custom .navbar-brand:hover {
+    color: #62a38a;
+    }
+}
+

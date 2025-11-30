@@ -1,0 +1,8 @@
+﻿Reservation ID,Location Name,Spot Number,Vehicle No,Booking Time,Leaving Time,Total Fee
+1,Test Parking Lot 2,1,33TST22,2025-11-26 23:18:53,Ongoing Reservation,0
+2,Test Parking Lot 2,2,33TST222,2025-11-26 23:20:05,2025-11-27 21:24:45,529.0
+3,Test Parking Lot 2,3,2223423,2025-11-27 01:43:55,2025-11-27 18:28:52,391.0
+4,Test Parking Lot 2,4,sadasd,2025-11-27 01:51:37,Ongoing Reservation,0
+5,test loc 5,1,resr,2025-11-27 18:29:54,2025-11-28 22:05:24,616.0
+6,test loc 5,1,jkkl,2025-11-28 22:01:23,Ongoing Reservation,0
+7,Test Parking Lot 2,2,nkjm,2025-11-28 22:01:23,Ongoing Reservation,0
