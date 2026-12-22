@@ -9,6 +9,9 @@ from application.models import User, Role
 from application.cache import cache
 from celery import Celery
 from celery.schedules import crontab
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app=Flask(__name__)
 app.config.from_object(Config)
