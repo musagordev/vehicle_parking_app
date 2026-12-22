@@ -1,3 +1,4 @@
+import os
 from app import celery
 from celery.schedules import crontab
 from .models import User, ReservedSpots, ParkingLot
@@ -9,8 +10,8 @@ from email.mime.multipart import MIMEMultipart
 from .database import db
 
 def send_email(to, subject, body):
-    sender_email = "vehparkapp@gmail.com"
-    sender_password = $VEHPARK_PASS
+    sender_email = os.environ["MAIL_USERNAME"]
+    sender_password = os.environ["VEHPARK_PASS"]
     try:
         msg = MIMEMultipart()
         msg['From'] = sender_email
