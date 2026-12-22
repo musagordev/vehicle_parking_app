@@ -10,7 +10,7 @@ from .database import db
 
 def send_email(to, subject, body):
     sender_email = "vehparkapp@gmail.com"
-    sender_password = "vehparkapp33."
+    sender_password = $VEHPARK_PASS
     try:
         msg = MIMEMultipart()
         msg['From'] = sender_email
