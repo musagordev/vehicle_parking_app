@@ -13,6 +13,12 @@ from .cache import cache
 userdatastore = SQLAlchemyUserDatastore(db, User, Role)
 
 
+def user_cache_key():
+    # Cache each response per logged-in user, so one user's cached data
+    # (or an admin-only response) is never served to another user.
+    return f"view:{request.full_path}:user:{get_jwt_identity()}"
+
+
 @app.route('/api/login', methods=['POST'])
 def login():
     data=request.get_json()
@@ -107,7 +113,7 @@ def register():
 
 @app.route('/api/parkinglots', methods=['GET'])
 @jwt_required()
-@cache.cached(timeout=60)
+@cache.cached(timeout=60, key_prefix=user_cache_key)
 def get_parking_lots():
     logged_user = get_jwt_identity()
     user=userdatastore.find_user(id=logged_user)
@@ -268,7 +274,7 @@ def view_parking_lot(lot_id):
 
 @app.route('/api/get_users', methods=['GET'])
 @jwt_required()
-@cache.cached(timeout=60)
+@cache.cached(timeout=60, key_prefix=user_cache_key)
 def get_user():
     logged_user = get_jwt_identity()
     user=userdatastore.find_user(id=logged_user)
@@ -357,7 +363,7 @@ def reserve_a_spot(lot_id,spot_id):
 
 @app.route('/api/user_reservations', methods=['GET'])
 @jwt_required()
-@cache.cached(timeout=60)
+@cache.cached(timeout=60, key_prefix=user_cache_key)
 def user_reservations():
     logged_user = get_jwt_identity()
     user=userdatastore.find_user(id=logged_user)
@@ -386,7 +392,7 @@ def admin_all_reservations():
 
 @app.route('/api/user_reservations/<userid>', methods=['GET'])
 @jwt_required()
-@cache.cached(timeout=60)
+@cache.cached(timeout=60, key_prefix=user_cache_key)
 def admin_user_reservations(userid):
     logged_user = get_jwt_identity()
     user=userdatastore.find_user(id=logged_user)
