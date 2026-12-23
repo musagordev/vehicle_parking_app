@@ -64,7 +64,7 @@ security = Security(app, user_datastore)
 def create_admin_if_not_exist():
     admin = User.query.filter_by(roles_id=1).first()
     if not admin:
-        hashed_password = hash_password("adminpass123")
+        hashed_password = hash_password(os.environ["ADMIN_PASSWORD"])
         email='admin@vehicleapptest.com'
         admin_role=Role(
             id=1,

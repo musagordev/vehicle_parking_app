@@ -1,17 +1,18 @@
 import os
+from dotenv import load_dotenv
 
 basedirectory=os.path.abspath(os.path.dirname(__file__))
+load_dotenv(os.path.join(basedirectory, '..', '.env'))
 
 class Config():
     DEBUG = False
     SQLITE_DB_DIR = os.path.join(basedirectory, '../databases')
     SQLALCHEMY_DATABASE_URI = "sqlite:///" + os.path.join(SQLITE_DB_DIR, "testdb.sqlite3")
-    SECRET_KEY = 'secret_key_vhpaiitmmadiiprjct'
+    SECRET_KEY = os.environ["SECRET_KEY"]
     SQLALCHEMY_TRACK_MODIFICATIONS = False 
-    SECURITY_PASSWORD_SALT= "secretkeyforproject" 
+    SECURITY_PASSWORD_SALT = os.environ["SECURITY_PASSWORD_SALT"]
     WTF_CSRF_ENABLED=False
-    SECURITY_TOKEN_AUTHENTICATINO_HEADER="Authorization"
-    JWT_SECRET_KEY="jwtsecretkeyforproject"
+    JWT_SECRET_KEY = os.environ["JWT_SECRET_KEY"]
     CACHE_TYPE = "RedisCache"
     CACHE_REDIS_HOST = "localhost"
     CACHE_REDIS_PORT = 6379

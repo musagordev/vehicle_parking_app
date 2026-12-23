@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Python
+vpavenv/
+venv/
+__pycache__/
+*.pyc
+
+# Celery
+celerybeat-schedule*
+
+# Data
+*.csv
+*.sqlite3
+databases/
+
+# Frontend
+node_modules/
+dist/
